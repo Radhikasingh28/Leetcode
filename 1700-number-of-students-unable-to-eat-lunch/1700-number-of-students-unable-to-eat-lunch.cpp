@@ -1,30 +1,30 @@
 class Solution {
 public:
     int countStudents(vector<int>& students, vector<int>& sandwiches) {
-        int cnt0=0;
-        int cnt1 =0;
-        for(int c : students){
-            if(c == 0){
-                cnt0++;
-            }else{
-                cnt1++;
-            }
+        int n= students.size();
+        int rotation=0;
+      
+        queue<int> q;
+
+
+        for(int i=0;i<students.size();i++){
+            q.push(students[i]);
 
         }
-
-        for(int c : sandwiches){
-            if(c==0){
-                if(cnt0==0){
-                    return cnt1;
-                }
-                cnt0--;
-            }else{
-                if(cnt1==0){
-                    return cnt0;
-                }
-                cnt1--;
-            }
+        int i=0;
+       while(!q.empty() && rotation < q.size()){
+        if(q.front()==sandwiches[i]){
+            q.pop();
+            i++;
+            rotation=0;
         }
-        return 0;
+        else{
+            int x = q.front();
+            q.pop();
+            q.push(x);
+            rotation++;
         }
+       }
+       return q.size();
+    }
 };
